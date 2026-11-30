@@ -1,0 +1,81 @@
+# ALV-L-S, streaming post-training of ALV-L from its step-80000 weights: instruction-switch chains with roll-in
+# and short continuations, for instructions that change mid-motion. 30k steps; the learning rates are the ALV-L
+# schedule's rates at step 80000. The released model is the EMA at step 30000.
+#
+# Paths are relative to the working directory: data/ holds the merged segment index, the mirror bank, the
+# text-embedding cache and the switch index; assets/ the frozen backbone, the codec codebooks and the
+# latent/state normalization statistics. The keys of dataset_mix are the dataset names of the merged index.
+# See README.md.
+data:
+  index: "data/index"
+  mirror: "data/mirror"
+  text_cache: "data/text-cache"
+  validation_cont: 1024
+  validation_full: 2048
+  windows:
+    caption_temperature: 0.5
+    chunk: 40
+    chunk_prefix: 12
+    cont_min_target: 13
+    cont_short: 0.25
+    dataset_mix:
+      source_a: 0.1012
+      source_a_translation: 0.0644
+      source_b: 0.349601
+      source_c: 0.1288
+      source_c_translation: 0.0552
+      source_d: 0.065327
+      source_d_translation: 0.0352
+      source_e: 0.078391
+      source_e_translation: 0.023831
+      source_f: 0.012681
+      source_f_translation: 0.005369
+    full_no_prefix: 0.5
+    full_prefix_fraction: 0.3
+    max_horizon: 128
+    micro_long: 64
+    mirror: 0.5
+    p_full: 0.35
+    p_gap: 0.05
+    p_production_prefix: 0.75
+    p_switch: 0.25
+    request_period: 7
+    semantic_mix: [0.25, 0.3, 0.45]
+    state_dropout: 0.5
+    switch_chain: 3
+    switch_index: "data/switch-index/switch_index.npz"
+    switch_jitter: 3
+    switch_warmup: 2
+    text_dropout: 0.1
+optim:
+  adapters_lr: 5.680657265798342e-05
+  betas: [0.9, 0.95]
+  clip: 1.0
+  conditioning_lr: 3.7871048438655624e-05
+  eps: 1.0e-08
+  final_fraction: 0.1
+  trunk_lr: 3.7871048438655624e-05
+  warmup_steps: 500
+  weight_decay: 1.0e-06
+policy:
+  attention_implementation: "sdpa"
+  backbone_path: "assets/backbone"
+  chunk_size: 128
+  codebooks_path: "assets/codebooks.npz"
+  stats_path: "assets/stats.json"
+run:
+  ema_decay: 0.9995
+  global_batch: 256
+  initial_checkpoint: "runs/alv_l/0080000"
+  log_every: 20
+  microbatch: 64
+  output: "runs/alv_l_s"
+  rollin_prob: 0.8
+  rollin_ramp: 5000
+  save_every: 10000
+  seed: 1000
+  steps: 30000
+  switch_warmup_prob: 0.5
+  validate_every: 1000
+  workers: 6
+  zero_optimizer: false

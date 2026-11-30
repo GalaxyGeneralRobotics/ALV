@@ -1,0 +1,42 @@
+# Python, build and editor state
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.ruff_cache/
+.mypy_cache/
+.venv/
+venv/
+*.egg-info/
+build/
+dist/
+.DS_Store
+._*
+.idea/
+.vscode/
+
+# Local configuration and credentials
+.env
+.env.*
+*.pem
+*.key
+
+# Assets, data and run outputs; this repository is source only
+/assets/
+/data/
+/runs/
+/exports/
+/out/
+/outputs/
+*.log
+*.pt
+*.pth
+*.ckpt
+*.bin
+*.onnx
+*.safetensors
+*.npz
+*.npy
+*.mp4
+*.tar
+*.tar.gz
+*.zip

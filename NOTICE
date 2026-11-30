@@ -1,0 +1,11 @@
+ALV: Advancing Whole-Body Intelligence in Reverse, from Action to Language to Vision
+
+Copyright the ALV authors. Licensed under the Apache License, Version 2.0 (see LICENSE).
+
+alv/la/train/zero_io.py adapts the structure of the PyTorch 2.13 ZeRO object broadcast
+helper, replacing Python byte-by-byte tensor construction with a CPU buffer view. PyTorch's
+copyright and BSD-style license are reproduced in third_party/PYTORCH_LICENSE.
+
+Pretrained vision-language backbone weights, the motion codec checkpoint,
+robot models and motion datasets are external dependencies governed by their respective
+licenses and access conditions. They are not bundled or relicensed by this repository.

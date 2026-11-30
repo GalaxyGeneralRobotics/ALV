@@ -1,0 +1,48 @@
+[build-system]
+requires = ["setuptools>=77", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "alv"
+version = "0.1.0"
+description = "ALV: humanoid whole-body intelligence from Action to Language to Vision"
+readme = "README.md"
+license = "Apache-2.0"
+license-files = ["LICENSE", "NOTICE", "third_party/PYTORCH_LICENSE"]
+authors = [
+    {name = "Zhuo Cao"}, {name = "Yingsheng Zhang"}, {name = "Zekun Qi"}, {name = "Xuchuan Chen"},
+    {name = "Zekai Li"}, {name = "Dairu Liu"}, {name = "Ruixi Yu"}, {name = "Luyang Niu"}, {name = "He Wang"},
+    {name = "Li Yi"},
+]
+requires-python = ">=3.12,<3.14"
+dependencies = ["numpy", "PyYAML"]
+
+[project.urls]
+Homepage = "https://galaxygeneralrobotics.github.io/alv/"
+Paper = "https://arxiv.org/abs/2611.37854"
+Repository = "https://github.com/GalaxyGeneralRobotics/ALV"
+
+[project.optional-dependencies]
+# Language stage (flow-matching action head behind a Qwen3-VL backbone); the versions the models were trained with.
+# torchvision and Pillow are needed by the Qwen3-VL processor.
+train = [
+    "torch==2.13.0", "torchvision==0.28.0", "transformers==4.57.3",
+    "diffusers==0.39.0", "safetensors==0.8.0", "huggingface_hub==0.36.2",
+    "tyro>=0.7", "mujoco>=3.7,<4", "scipy", "Pillow",
+]
+# Motion codec (alv.tokenizer, alv.la.codec); the versions the codec was trained and released with.
+tokenizer = [
+    "torch==2.10.0", "numpy==2.5.0", "mujoco==3.3.7", "pydantic==2.11.10", "PyYAML==6.0.3",
+]
+
+[tool.setuptools.packages.find]
+include = ["alv*"]
+namespaces = false
+
+[tool.ruff]
+line-length = 120
+target-version = "py312"
+
+[tool.ruff.lint]
+# correctness only: pyflakes (undefined/unused names, bad imports) and syntax errors
+select = ["F", "E9"]

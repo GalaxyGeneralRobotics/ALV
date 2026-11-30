@@ -1,0 +1,55 @@
+# Motion codec (Action stage): tracker-executed G1 motion -> four residual-VQ token streams per 80 ms
+# (root 2x4x512, lower 4x6x1024, upper 4x8x1024, contact 1x1x64: 65 codes per step).
+# Three-stage recipe (alv.tokenizer.train.schedule): continuous autoencoding, joint RVQ training with progressive
+# levels, decoder adaptation. Data paths come from the command line.
+data:
+  split_seed: 20260527
+  train_fraction: 0.95
+  val_fraction: 0.025
+  test_fraction: 0.025
+model:
+  temporal_stride: 4
+  encoder_depths: [2, 2, 4]
+  kernel_size: 7
+  stream_widths: {root: 256, lower: 384, upper: 384, contact: 128}
+  latent_dims: {root: 64, lower: 96, upper: 128, contact: 16}
+  mixer_width: 512
+  mixer_layers: 4
+  mixer_heads: 8
+  mixer_ffn_dim: 2048
+  mixer_attention_radius: 4
+  decoder_depths: [4, 4, 2]
+  decoder_refiner_blocks: 4
+  decoder_context_frames: 176
+quantizer:
+  decay: 0.99
+  dead_code_threshold: 1.0
+  reservoir_size: 256
+  revival_candidates: 32
+  revival_jitter: 0.001
+  streams:
+    root: {levels: 2, heads: 4, size: 512}
+    lower: {levels: 4, heads: 6, size: 1024}
+    upper: {levels: 4, heads: 8, size: 1024}
+    contact: {levels: 1, heads: 1, size: 64}
+loss:
+  root: 1.0
+  state: 1.0
+  auxiliary: 0.1
+  keypoint: 2.0
+  integrated_root: 1.0
+  velocity: 0.5
+  acceleration: 0.25
+  jerk: 0.05
+  spectral: 0.05
+  contact: 0.5
+  foot_skate: 0.5
+  commitment: 0.25
+  overlap: 0.1
+  overlap_velocity: 0.2
+  overlap_acceleration: 0.1
+  latent_derivative: 0.1
+  lower_foot_keypoints: [3, 6]
+training:
+  seed: 20260527
+  total_updates: 45000
